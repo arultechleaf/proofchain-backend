@@ -1,10 +1,11 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsInt, IsOptional, Max, Min } from 'class-validator';
 import { Notification, NotificationType } from '../models/notification.entity';
 import { User, UserRole } from '../../users/models/user.entity';
+import { PushService } from './push.service';
 
 export class NotificationQueryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1)
@@ -31,6 +32,7 @@ export class NotificationsService {
   constructor(
     @InjectRepository(Notification) private readonly repo: Repository<Notification>,
     @InjectRepository(User) private readonly userRepo: Repository<User>,
+    private readonly push: PushService,
   ) {}
 
   /**
@@ -51,6 +53,8 @@ export class NotificationsService {
       await this.repo.save(
         ids.map((userId) => this.repo.create({ userId, type: input.type, title: input.title, message: input.message, link: input.link ?? null })),
       );
+      // Not awaited: the request that caused this should not wait for Firebase (sendToUsers never throws).
+      void this.push.sendToUsers(ids, input);
     } catch (err) {
       this.logger.warn(`Could not create notification: ${(err as Error).message}`);
     }
@@ -60,6 +64,7 @@ export class NotificationsService {
   async notifyUser(userId: number, input: NotifyInput): Promise<void> {
     try {
       await this.repo.save(this.repo.create({ userId, type: input.type, title: input.title, message: input.message, link: input.link ?? null }));
+      void this.push.sendToUsers([userId], input);
     } catch (err) {
       this.logger.warn(`Could not create notification: ${(err as Error).message}`);
     }

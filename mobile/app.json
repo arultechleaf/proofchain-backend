@@ -29,6 +29,7 @@
       "expo-secure-store",
       "expo-image",
       ["expo-image-picker", { "photosPermission": "Allow Namma Store to use your photos for product pictures.", "cameraPermission": "Allow Namma Store to take product photos." }],
+      ["expo-notifications", { "icon": "./assets/android-icon-monochrome.png", "color": "#15803d", "defaultChannel": "default" }],
       "expo-font",
       "expo-status-bar"
     ],

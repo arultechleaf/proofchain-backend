@@ -36,6 +36,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { HealthModule } from './modules/health/health.module';
 import { EmailOtp } from './modules/email-otp/models/email-otp.entity';
 import { Notification } from './modules/notifications/models/notification.entity';
+import { DeviceToken } from './modules/notifications/models/device-token.entity';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { BankAccount, BankTransaction } from './modules/cash-bank/models/cash-bank.entities';
 import { CashBankModule } from './modules/cash-bank/cash-bank.module';
@@ -60,10 +61,10 @@ import { SubscriptionsModule } from './modules/subscriptions/subscriptions.modul
 import { AiModule, AI_ENTITIES } from './modules/ai/ai.module';
 import { AiEventsModule } from './modules/ai/ai-events.module';
 
-// Every table uses an auto-increment numeric id (1, 2, 3 ...); see scripts/db/migrate-to-numeric-ids.js.
+// Every table uses an auto-increment numeric id (1, 2, 3 ...).
 const ENTITIES = [
   User, Company, Delivery, Approval, BlockchainTransaction, ProofRecord, AuditLog,
-  Party, Item, StockMovement, Invoice, InvoiceLine, Payment, RazorpayOrder, EmailOtp, Notification,
+  Party, Item, StockMovement, Invoice, InvoiceLine, Payment, RazorpayOrder, EmailOtp, Notification, DeviceToken,
   BankAccount, BankTransaction, Expense, Quotation, QuotationLine, RolePermission, Role, Screen, UserScreenPermission, CompanySettings, Branch, ItemBranchStock,
   ...STORE_ENTITIES,
   Wallet, WalletTransaction, Claim, ClaimBankAccount,

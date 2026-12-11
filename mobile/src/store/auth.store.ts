@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { authService } from '../services/auth.service';
+import { unregisterPush } from '../services/push.service';
 import { setUnauthorizedHandler, tokenStore } from '../services/api';
 import type { User } from '../types';
 
@@ -37,6 +38,7 @@ export const useAuth = create<AuthState>((set) => ({
   },
 
   async logout() {
+    await unregisterPush();
     await authService.logout();
     set({ user: null });
   },

@@ -1,14 +1,45 @@
-import { Controller, Delete, Get, Param, Patch, Post, Query, Request, UseGuards, ParseIntPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post, Query, Request, UseGuards, ParseIntPipe } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { NotificationQueryDto, NotificationsService } from '../services/notifications.service';
+import { PushService } from '../services/push.service';
+import { RegisterDeviceDto, UnregisterDeviceDto } from '../dto/device-token.dto';
 
 @ApiTags('notifications')
 @ApiBearerAuth('access-token')
 @UseGuards(JwtAuthGuard)
 @Controller('notifications')
 export class NotificationsController {
-  constructor(private readonly notificationsService: NotificationsService) {}
+  constructor(
+    private readonly notificationsService: NotificationsService,
+    private readonly push: PushService,
+  ) {}
+
+  @Post('devices')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Send push notifications to this browser or phone' })
+  async registerDevice(@Body() dto: RegisterDeviceDto, @Request() req) {
+    await this.push.register(req.user.id, dto.token, dto.platform);
+    return { data: { registered: true, pushEnabled: this.push.enabled } };
+  }
+
+  @Post('devices/unregister')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Stop push notifications on this browser or phone' })
+  async unregisterDevice(@Body() dto: UnregisterDeviceDto, @Request() req) {
+    await this.push.unregister(req.user.id, dto.token);
+    return { data: { registered: false } };
+  }
+
+  @Post('push/test')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Send a test push notification to my own devices' })
+  async testPush(@Request() req) {
+    const result = await this.push.sendToUsers([req.user.id], {
+      type: 'system', title: 'Test notification', message: 'Push notifications are working.', link: '/notifications',
+    });
+    return { data: { pushEnabled: this.push.enabled, ...result } };
+  }
 
   @Get()
   @ApiOperation({ summary: 'List my notifications' })

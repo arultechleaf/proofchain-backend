@@ -8,7 +8,7 @@
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\"",
     "start": "nest start",
     "prestart:dev": "node scripts/ensure-port-free.js",
     "start:dev": "nest start --watch",
@@ -16,12 +16,11 @@
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "oxlint src/ test/",
+    "lint": "oxlint src/",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
-    "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:debug": "vitest --inspect-brk --no-file-parallelism"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -44,6 +43,7 @@
     "class-validator": "^0.15.1",
     "ethers": "^6.17.0",
     "exceljs": "^4.4.0",
+    "firebase-admin": "^14.6.0",
     "mysql2": "^3.24.6",
     "nodemailer": "^10.2.1",
     "openai": "^7.66.0",

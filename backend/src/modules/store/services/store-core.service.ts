@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundEx
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 import { User } from '../../users/models/user.entity';
-import { Notification } from '../../notifications/models/notification.entity';
+import { NotificationsService } from '../../notifications/services/notifications.service';
 import {
   OrderStatus, STORE_ROLES, StoreOrder, StoreOrderEvent, StoreOrderItem, StoreProduct, StoreShop, StoreShopStaff,
 } from '../models/store.entities';
@@ -49,7 +49,7 @@ export class StoreCoreService {
     @InjectRepository(StoreOrder) readonly orders: Repository<StoreOrder>,
     @InjectRepository(StoreOrderItem) readonly orderItems: Repository<StoreOrderItem>,
     @InjectRepository(StoreOrderEvent) readonly events: Repository<StoreOrderEvent>,
-    @InjectRepository(Notification) private readonly notifications: Repository<Notification>,
+    private readonly notifications: NotificationsService,
     @InjectRepository(User) readonly users: Repository<User>,
   ) {}
 
@@ -70,13 +70,7 @@ export class StoreCoreService {
   /** Tell one user about something (never throws: a notification must not break an order). */
   async notify(userId: number | null | undefined, title: string, message: string, link?: string) {
     if (!userId) return;
-    try {
-      await this.notifications.save(
-        this.notifications.create({ userId, type: 'delivery', title, message, link: link ?? null }),
-      );
-    } catch (err) {
-      this.logger.warn(`Could not notify user ${userId}: ${(err as Error).message}`);
-    }
+    await this.notifications.notifyUser(userId, { type: 'delivery', title, message, link });
   }
 
   /** Tell the shop owner and every active worker of a shop. */

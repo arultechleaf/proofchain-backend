@@ -20,3 +20,7 @@
 
 # env examples hold no secrets and are shared
 !.env.example
+
+# Firebase private key (server only)
+**/firebase-service-account*.json
+**/*firebase-adminsdk*.json

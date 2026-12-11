@@ -2,7 +2,7 @@ import { Module, OnModuleInit } from '@nestjs/common';
 import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../users/models/user.entity';
-import { Notification } from '../notifications/models/notification.entity';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { UsersModule } from '../users/users.module';
 import { EmailOtpModule } from '../email-otp/email-otp.module';
 import { RolePermissionsModule } from '../role-permissions/role-permissions.module';
@@ -31,10 +31,11 @@ const DEFAULT_CATEGORIES: Array<[string, string]> = [
 /** Namma Store: the customer / shop-owner / shop-worker marketplace used by the mobile app. */
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User, Notification, ...STORE_ENTITIES]),
+    TypeOrmModule.forFeature([User, ...STORE_ENTITIES]),
     UsersModule,
     EmailOtpModule,
     RolePermissionsModule,
+    NotificationsModule,
   ],
   providers: [StoreCoreService, StoreAuthService, StoreCustomerService, StoreOwnerService, StoreWorkerService],
   controllers: [StoreAuthController, StoreCustomerController, StoreCustomerMeController, StoreOwnerController, StoreWorkerController, StoreUploadController, StoreAdminController],
