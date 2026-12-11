@@ -25,9 +25,33 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Project structure
+
+```
+backend/                   API (NestJS) and everything it needs
+  src/modules/<feature>/   One folder per feature (invoices, payments, wallet, ...)
+    controllers/           HTTP routes (C in MVC)
+    services/              Business logic
+    models/                Database entities (M in MVC)
+    dto/                   Request validation
+  src/common/              Helpers shared by all modules
+  src/database/            Seed data and SQL views
+  database/migrations/     SQL migrations for production
+  scripts/                 Database tools and demo data
+  blockchain/              Smart contract
+  deploy/, network/        Hosting config, MySQL and Besu setup
+  docs/, test/             Guides and end-to-end tests
+frontend/                  Web app, the views (V in MVC); separate git repository
+mobile/                    Mobile app (Expo)
+render.yaml                Render deploy config (must stay in the root)
+```
+
+Run all backend commands from `backend/`, for example `node scripts/seed/seed-api.js`.
+
 ## Project setup
 
 ```bash
+$ cd backend
 $ yarn install
 ```
 

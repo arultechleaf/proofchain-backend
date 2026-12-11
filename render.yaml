@@ -13,6 +13,7 @@ services:
     plan: free
     region: singapore
     branch: main
+    rootDir: backend
     buildCommand: yarn install --frozen-lockfile && yarn build
     startCommand: node dist/main
     healthCheckPath: /api/health

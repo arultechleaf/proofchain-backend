@@ -2,7 +2,7 @@
 **/dist/
 **/build/
 **/uploads/
-blockchain/cache/
+**/blockchain/cache/
 **/.env
 **/.env.*
 **/*.sqlite
@@ -10,15 +10,13 @@ blockchain/cache/
 *.log
 **/*.tsbuildinfo
 
-# legacy folder
-backend/
 
 # frontend is its own repo (proofchain-frontend); keeping it out stops Render's
 # submodule step failing with "no submodule mapping found in .gitmodules"
 /frontend/
 
 # database backups (contain password hashes)
-database/backups/
+**/database/backups/
 
 # env examples hold no secrets and are shared
 !.env.example
