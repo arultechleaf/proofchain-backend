@@ -37,16 +37,14 @@ backend/                   API (NestJS) and everything it needs
   src/common/              Helpers shared by all modules
   src/database/            Seed data and SQL views
   database/migrations/     SQL migrations for production
-  scripts/                 Database tools and demo data
+  scripts/                 Port check before start:dev
   blockchain/              Smart contract
-  deploy/, network/        Hosting config, MySQL and Besu setup
-  docs/, test/             Guides and end-to-end tests
 frontend/                  Web app, the views (V in MVC); separate git repository
 mobile/                    Mobile app (Expo)
 render.yaml                Render deploy config (must stay in the root)
 ```
 
-Run all backend commands from `backend/`, for example `node scripts/seed/seed-api.js`.
+Run all backend commands from `backend/`, for example `yarn start:dev`.
 
 ## Project setup
 
@@ -73,9 +71,6 @@ $ yarn start:prod
 ```bash
 # unit tests
 $ yarn test
-
-# e2e tests
-$ yarn test:e2e
 
 # test coverage
 $ yarn test:cov
